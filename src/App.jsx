@@ -184,7 +184,7 @@ const QUESTIONS = [
 
 const RESULTS = [
   {
-    range: [9, 10],
+    range: [13, 15],
     emoji: '🕊️',
     title: '법 없이 살 사람',
     subtitle: '법 감각이 완벽에 가까워요!',
@@ -192,7 +192,7 @@ const RESULTS = [
     color: '#4ecdc4',
   },
   {
-    range: [7, 8],
+    range: [10, 12],
     emoji: '😊',
     title: '모범 시민',
     subtitle: '꽤 좋은 법 감각을 갖고 있어요',
@@ -200,7 +200,7 @@ const RESULTS = [
     color: '#45b7d1',
   },
   {
-    range: [5, 6],
+    range: [7, 9],
     emoji: '😅',
     title: '나도 모르게 범죄자',
     subtitle: '일상에 범죄가 숨어있었네요',
@@ -208,7 +208,7 @@ const RESULTS = [
     color: '#f9ca24',
   },
   {
-    range: [3, 4],
+    range: [4, 6],
     emoji: '😬',
     title: '잠재적 전과자',
     subtitle: '법적으로 위험한 상황이 많았어요',
@@ -216,7 +216,7 @@ const RESULTS = [
     color: '#f0932b',
   },
   {
-    range: [0, 2],
+    range: [0, 3],
     emoji: '🔒',
     title: '이미 전과자일지도?',
     subtitle: '법률 공부가 시급해요',
@@ -325,7 +325,7 @@ export default function App() {
           <p className="prosecutor-label">검사 심문 시작</p>
           <h1 className="intro-title">법 없이 살 사람<br />테스트</h1>
           <p className="intro-sub">피고인, 일상 속 당신의 행동이<br />범죄인지 아닌지 묻겠소.</p>
-          <p className="intro-badge">총 10문제 · 실제 판례 기반</p>
+          <p className="intro-badge">총 15문제 · 실제 판례 기반</p>
           <button className="btn-primary" onClick={handleStart}>심문 시작하기</button>
         </div>
       </div>
@@ -464,7 +464,7 @@ export default function App() {
             </div>
             <div className="stat-divider" />
             <div className="stat-box">
-              <span className="stat-num wrong-text">{10 - score}</span>
+              <span className="stat-num wrong-text">{QUESTIONS.length - score}</span>
               <span className="stat-label">오답</span>
             </div>
             <div className="stat-divider" />

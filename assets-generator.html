@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>LawQuiz Assets Generator</title>
+<style>
+  body { background:#111; color:#fff; font-family:sans-serif; padding:40px; display:flex; flex-direction:column; align-items:center; gap:40px; }
+  .section { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  h2 { margin:0; font-size:14px; color:#aaa; }
+  button { padding:10px 24px; font-size:14px; background:#ff6b6b; color:white; border:none; border-radius:10px; cursor:pointer; }
+  canvas { max-width:100%; height:auto; border-radius:12px; }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <h2>OG 이미지 (1200×630) — 카카오톡/SNS 공유</h2>
+  <canvas id="og" width="1200" height="630" style="width:700px"></canvas>
+  <button onclick="dl('og','og-image.png')">OG 이미지 다운로드</button>
+</div>
+
+<div class="section">
+  <h2>가로형 썸네일 (1932×828) — 앱스토어 배너</h2>
+  <canvas id="banner" width="1932" height="828" style="width:700px"></canvas>
+  <button onclick="dl('banner','thumbnail-1932x828.png')">썸네일 다운로드</button>
+</div>
+
+<div class="section">
+  <h2>스크린샷 세로형 (636×1048) — 3장</h2>
+  <div style="display:flex;gap:16px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <canvas id="ss1" width="636" height="1048" style="width:180px"></canvas>
+      <button onclick="dl('ss1','screenshot-1.png')">1장 다운로드</button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <canvas id="ss2" width="636" height="1048" style="width:180px"></canvas>
+      <button onclick="dl('ss2','screenshot-2.png')">2장 다운로드</button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <canvas id="ss3" width="636" height="1048" style="width:180px"></canvas>
+      <button onclick="dl('ss3','screenshot-3.png')">3장 다운로드</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function bg(ctx, w, h) {
+  const grad = ctx.createLinearGradient(0, 0, w, h)
+  grad.addColorStop(0, '#1a1f2e')
+  grad.addColorStop(1, '#0f1318')
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, w, h)
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, r)
+  ctx.fill()
+}
+
+// OG Image 1200x630
+function drawOG() {
+  const c = document.getElementById('og')
+  const ctx = c.getContext('2d')
+  bg(ctx, 1200, 630)
+
+  // Left emoji
+  ctx.font = '260px serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText('⚖️', 300, 315)
+
+  // Divider
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(540, 100)
+  ctx.lineTo(540, 530)
+  ctx.stroke()
+
+  // Right text
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+
+  ctx.fillStyle = '#ff9f7a'
+  ctx.font = '600 36px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('검사가 묻겠소.', 590, 220)
+
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 88px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('법 없이 살', 590, 330)
+  ctx.fillText('사람 테스트', 590, 430)
+
+  ctx.fillStyle = '#666e82'
+  ctx.font = '32px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('총 15문제 · 실제 판례 기반', 590, 500)
+}
+
+// Banner 1932x828
+function drawBanner() {
+  const c = document.getElementById('banner')
+  const ctx = c.getContext('2d')
+  bg(ctx, 1932, 828)
+
+  ctx.font = '320px serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText('⚖️', 420, 414)
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(680, 200)
+  ctx.lineTo(680, 630)
+  ctx.stroke()
+
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+
+  ctx.fillStyle = '#ff9f7a'
+  ctx.font = '44px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('피고인, 당신의 일상이 범죄일 수 있소.', 720, 270)
+
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 100px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('법 없이 살 사람 테스트', 720, 390)
+
+  ctx.fillStyle = '#ff6b6b'
+  ctx.font = 'bold 56px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('나도 모르게 저지른 범죄, 몇 개나 될까?', 720, 510)
+}
+
+// Screenshot 1: 인트로 화면
+function drawSS1() {
+  const c = document.getElementById('ss1')
+  const ctx = c.getContext('2d')
+  bg(ctx, 636, 1048)
+  ctx.textAlign = 'center'
+
+  ctx.font = '160px serif'
+  ctx.fillText('⚖️', 318, 260)
+
+  ctx.fillStyle = '#ff9f7a'
+  ctx.font = 'bold 28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('검사 심문 시작', 318, 340)
+
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 64px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('법 없이 살', 318, 430)
+  ctx.fillText('사람 테스트', 318, 510)
+
+  ctx.fillStyle = '#aab4c8'
+  ctx.font = '30px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('피고인, 일상 속 당신의 행동이', 318, 590)
+  ctx.fillText('범죄인지 아닌지 묻겠소.', 318, 635)
+
+  // badge
+  ctx.fillStyle = '#191f28'
+  roundRect(ctx, 178, 668, 280, 52, 26)
+  ctx.fillStyle = '#666e82'
+  ctx.font = '26px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('총 15문제 · 실제 판례 기반', 318, 702)
+
+  // CTA button
+  ctx.fillStyle = '#ff6b6b'
+  roundRect(ctx, 40, 860, 556, 88, 16)
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 36px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('심문 시작하기', 318, 914)
+}
+
+// Screenshot 2: 질문 화면
+function drawSS2() {
+  const c = document.getElementById('ss2')
+  const ctx = c.getContext('2d')
+  bg(ctx, 636, 1048)
+  ctx.textAlign = 'center'
+
+  // progress bar
+  ctx.fillStyle = '#1e2535'
+  roundRect(ctx, 0, 0, 636, 8, 0)
+  ctx.fillStyle = '#ff6b6b'
+  roundRect(ctx, 0, 0, 636 * 0.4, 8, 0)
+
+  ctx.fillStyle = '#666e82'
+  ctx.font = '26px "Apple SD Gothic Neo", sans-serif'
+  ctx.textAlign = 'left'
+  ctx.fillText('6 / 15', 40, 60)
+
+  ctx.fillStyle = '#ff6b6b'
+  ctx.font = 'bold 24px "Apple SD Gothic Neo", sans-serif'
+  ctx.textAlign = 'right'
+  ctx.fillText('⛓ 8년 · 💰8천만원 구형 중', 596, 60)
+
+  ctx.textAlign = 'center'
+  ctx.fillStyle = '#ff9f7a'
+  ctx.font = 'bold 28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('⚖️ 검사가 묻겠소.', 318, 130)
+
+  ctx.font = '100px serif'
+  ctx.fillText('🎬', 318, 270)
+
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 44px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('영화관에서 10초만', 318, 360)
+  ctx.fillText('찍는 건데?', 318, 415)
+
+  ctx.fillStyle = '#191f28'
+  roundRect(ctx, 40, 450, 556, 160, 16)
+  ctx.fillStyle = '#666e82'
+  ctx.font = '24px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('피고인의 행동', 318, 485)
+  ctx.fillStyle = '#d0d8e8'
+  ctx.font = '28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('재미있는 장면이 나와서 기억하고', 318, 535)
+  ctx.fillText('싶어서 스마트폰으로 10초 촬영했다.', 318, 580)
+
+  ctx.fillStyle = '#666e82'
+  ctx.font = 'bold 28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('이 행동은 합법이오, 불법이오?', 318, 660)
+
+  // buttons
+  ctx.fillStyle = '#1a3a35'
+  roundRect(ctx, 40, 710, 264, 88, 16)
+  ctx.fillStyle = '#4ecdc4'
+  ctx.font = 'bold 36px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('✅ 합법', 172, 764)
+
+  ctx.fillStyle = '#3a1a1a'
+  roundRect(ctx, 332, 710, 264, 88, 16)
+  ctx.fillStyle = '#ff6b6b'
+  ctx.fillText('🚫 불법', 464, 764)
+}
+
+// Screenshot 3: 결과 화면
+function drawSS3() {
+  const c = document.getElementById('ss3')
+  const ctx = c.getContext('2d')
+  bg(ctx, 636, 1048)
+  ctx.textAlign = 'center'
+
+  ctx.fillStyle = '#ff9f7a'
+  ctx.font = 'bold 28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('검사의 최후 선고', 318, 80)
+
+  // verdict card
+  ctx.fillStyle = '#1e2535'
+  roundRect(ctx, 40, 105, 556, 130, 16)
+  ctx.fillStyle = '#d0d8e8'
+  ctx.font = 'italic 26px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('"피고인에게 징역 13년,', 318, 150)
+  ctx.fillText('벌금 1억 3천을 구형합니다!"', 318, 190)
+
+  // sentence tags
+  ctx.fillStyle = 'rgba(255,107,107,0.15)'
+  roundRect(ctx, 80, 258, 210, 52, 26)
+  ctx.fillStyle = '#ff6b6b'
+  ctx.font = 'bold 28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('⛓ 징역 13년', 185, 292)
+
+  ctx.fillStyle = 'rgba(249,202,36,0.15)'
+  roundRect(ctx, 310, 258, 246, 52, 26)
+  ctx.fillStyle = '#f9ca24'
+  ctx.fillText('💰 벌금 1억 3천', 433, 292)
+
+  // score
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 100px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('7', 280, 430)
+  ctx.fillStyle = '#666e82'
+  ctx.font = '44px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('/ 15', 370, 420)
+
+  ctx.font = '80px serif'
+  ctx.fillText('😅', 318, 540)
+
+  ctx.fillStyle = '#f9ca24'
+  ctx.font = 'bold 52px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('나도 모르게 범죄자', 318, 620)
+
+  ctx.fillStyle = '#aab4c8'
+  ctx.font = '28px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('일상에 범죄가 숨어있었네요', 318, 670)
+
+  // stat row
+  ctx.fillStyle = '#191f28'
+  roundRect(ctx, 40, 720, 556, 120, 16)
+  ctx.fillStyle = '#4ecdc4'
+  ctx.font = 'bold 52px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('7', 160, 798)
+  ctx.fillStyle = '#666e82'
+  ctx.font = '24px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('정답', 160, 830)
+
+  ctx.fillStyle = '#2a3040'
+  ctx.fillRect(278, 740, 2, 80)
+  ctx.fillStyle = '#ff6b6b'
+  ctx.font = 'bold 52px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('8', 400, 798)
+  ctx.fillStyle = '#666e82'
+  ctx.font = '24px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('오답', 400, 830)
+
+  // share button
+  ctx.fillStyle = '#ff6b6b'
+  roundRect(ctx, 40, 880, 556, 80, 16)
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 34px "Apple SD Gothic Neo", sans-serif'
+  ctx.fillText('결과 공유하기 📤', 318, 930)
+}
+
+function dl(id, filename) {
+  const link = document.createElement('a')
+  link.download = filename
+  link.href = document.getElementById(id).toDataURL('image/png')
+  link.click()
+}
+
+drawOG()
+drawBanner()
+drawSS1()
+drawSS2()
+drawSS3()
+</script>
+</body>
+</html>
